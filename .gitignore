@@ -1,3 +1,6 @@
+# FastF1 cache
+.fastf1_cache/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

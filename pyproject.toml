@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "f1-fantasy"
+version = "0.1.0"
+description = "F1 Fantasy team optimizer and race points predictor"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "fastf1>=3.4",
+    "ortools>=9.9",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "pandas>=2.2",
+]
+
+[project.scripts]
+f1f = "f1_fantasy.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/f1_fantasy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
